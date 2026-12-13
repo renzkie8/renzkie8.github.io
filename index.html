@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carl Renz Colico | Software &amp; Applied AI Portfolio</title>
+    <meta
+      name="description"
+      content="Selected software engineering, cloud deployment, and NLP research work by Carl Renz Colico, BS Computer Science student at Camarines Sur Polytechnic Colleges."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="#top">Carl Renz Colico</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#work">Selected work</a>
+          <a href="#research">Research</a>
+          <a href="#stack">Capabilities</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-sheet">
+        <div class="container">
+          <h1 class="page-title">Carl Renz Colico</h1>
+          <p class="intro-copy">
+            Computer Science student at Camarines Sur Polytechnic Colleges building full-stack Python web apps, desktop systems, and applied NLP tools. Seeking OJT in software engineering, application development, or applied AI.
+          </p>
+          <div class="intro-actions">
+            <a class="primary-action" href="mailto:cacolico@my.cspc.edu.ph">Email for OJT inquiries</a>
+            <div class="inline-links">
+              <a href="https://github.com/renzkie8" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <span class="sep" aria-hidden="true">/</span>
+              <a href="https://www.linkedin.com/in/carl-renz-colico-1b5544286/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-head">
+            <h2>Selected work</h2>
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by track">
+              <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+                All work
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="apps">
+                Applications &amp; cloud
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ai">
+                NLP &amp; vision
+              </button>
+            </div>
+          </div>
+
+          <div class="project-list">
+            <article class="project-entry" data-category="apps ai">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Solo build · FastAPI · SQLite · Pytest · GitHub Actions</span>
+                </div>
+                <h3>DocTrim: Long-document truncation analyzer</h3>
+                <p>
+                  Standard encoder models cut off long technical and clinical text silently. DocTrim turns my earlier NLP truncation study into a standalone web workbench that computes a TF-IDF salience-weighted Truncation Impact Score across configurable token limits.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>What it solves</dt>
+                    <dd>Highlights kept versus dropped sentences inline for 512, 1024, and 4096 token budgets and compares lead-only versus salience-ranked summaries.</dd>
+                  </div>
+                  <div>
+                    <dt>Engineering proof</dt>
+                    <dd>Layered FastAPI backend with SQLite persistence, automated pytest suite covering API and math edge cases, Docker packaging, and CI checks on push.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/doctrim" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <div class="media-frame">
+                  <svg class="diagram-svg" viewBox="0 0 640 400" role="img" aria-label="DocTrim text processing pipeline from raw document through TF-IDF salience scoring and token cutoff to SQLite persistence">
+                    <rect width="640" height="400" fill="#FFFFFF" />
+                    <rect x="28" y="32" width="168" height="84" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.5" />
+                    <text x="44" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#11161A">1. Document input</text>
+                    <text x="44" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Sentence split +</text>
+                    <text x="44" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">token estimation</text>
+
+                    <line x1="196" y1="74" x2="236" y2="74" stroke="#0F5C4D" stroke-width="1.5" />
+                    <polygon points="236,74 228,69 228,79" fill="#0F5C4D" />
+
+                    <rect x="236" y="32" width="168" height="84" rx="4" fill="#F6F7F5" stroke="#0F5C4D" stroke-width="1.5" />
+                    <text x="252" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#11161A">2. Salience scorer</text>
+                    <text x="252" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">TF-IDF weights +</text>
+                    <text x="252" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">cutoff boundary</text>
+
+                    <line x1="404" y1="74" x2="444" y2="74" stroke="#0F5C4D" stroke-width="1.5" />
+                    <polygon points="444,74 436,69 436,79" fill="#0F5C4D" />
+
+                    <rect x="444" y="32" width="168" height="84" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.5" />
+                    <text x="460" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#11161A">3. SQLite history</text>
+                    <text x="460" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">REST API /analyses</text>
+                    <text x="460" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">pytest + Actions CI</text>
+
+                    <rect x="28" y="152" width="584" height="214" rx="4" fill="#F6F7F5" stroke="#DCE1DE" stroke-width="1.2" />
+                    <text x="48" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">Token budget cutoff comparison</text>
+
+                    <text x="48" y="218" font-family="IBM Plex Mono, monospace" font-size="12" fill="#49545E">512 tokens (BART-base)</text>
+                    <rect x="236" y="205" width="142" height="18" rx="2" fill="#0F5C4D" />
+                    <rect x="378" y="205" width="210" height="18" rx="2" fill="#D98245" fill-opacity="0.32" stroke="#B65D22" stroke-width="1" />
+
+                    <text x="48" y="264" font-family="IBM Plex Mono, monospace" font-size="12" fill="#49545E">1024 tokens (BART-large)</text>
+                    <rect x="236" y="251" width="242" height="18" rx="2" fill="#0F5C4D" />
+                    <rect x="478" y="251" width="110" height="18" rx="2" fill="#D98245" fill-opacity="0.32" stroke="#B65D22" stroke-width="1" />
+
+                    <text x="48" y="310" font-family="IBM Plex Mono, monospace" font-size="12" fill="#49545E">4096 tokens (LED-base)</text>
+                    <rect x="236" y="297" width="352" height="18" rx="2" fill="#0F5C4D" />
+
+                    <rect x="48" y="338" width="12" height="12" rx="2" fill="#0F5C4D" />
+                    <text x="68" y="348" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#49545E">Retained within model window</text>
+                    <rect x="276" y="338" width="12" height="12" rx="2" fill="#D98245" fill-opacity="0.32" stroke="#B65D22" stroke-width="1" />
+                    <text x="296" y="348" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#49545E">Truncated segment measured by TIS</text>
+                  </svg>
+                </div>
+                <figcaption>Pipeline overview for DocTrim token-cutoff analysis and summary comparison.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="apps">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Co-developer (2-person team) · FastAPI · Azure App Service · Azure SQL · GitHub Actions</span>
+                </div>
+                <h3>SimpliShop: Cloud e-commerce deployment</h3>
+                <p>
+                  Migrated a local storefront prototype into a cloud-hosted application on Microsoft Azure with persistent SQL authentication, automated GitHub Actions deployment, and documented hosting cost estimates.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>Architecture</dt>
+                    <dd>FastAPI backend running on Azure App Service connected to Azure SQL Database with environment-based configuration and multi-instance scale-out.</dd>
+                  </div>
+                  <div>
+                    <dt>Delivered artifacts</dt>
+                    <dd>Source code, CI/CD workflow, cloud architecture diagram, Azure Pricing Calculator cost report, and a full deployment walkthrough video.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/SimpliShop" target="_blank" rel="noopener noreferrer">View repository</a>
+                  <a href="https://youtu.be/8Vg4l9rGtW8" target="_blank" rel="noopener noreferrer">Watch video walkthrough</a>
+                  <a href="https://github.com/renzkie8/SimpliShop/blob/main/report/cost-estimate.md" target="_blank" rel="noopener noreferrer">Read cost report</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <button
+                  class="media-trigger"
+                  type="button"
+                  data-lightbox-src="assets/simplishop-architecture.png"
+                  data-lightbox-caption="SimpliShop Microsoft Azure architecture showing GitHub Actions CI/CD, App Service web layer, and Azure SQL Database."
+                >
+                  <img
+                    src="assets/simplishop-architecture.png"
+                    alt="SimpliShop cloud architecture diagram on Microsoft Azure"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption>Azure deployment architecture with GitHub Actions CI/CD and SQL boundaries. Click to enlarge.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="apps">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Product owner &amp; UI/UX designer (3-person team) · Python 3.13 · Flet · SQLite</span>
+                </div>
+                <h3>PharmaOps: Role-based pharmacy system</h3>
+                <p>
+                  Offline-ready desktop application designed for daily pharmacy workflows across six distinct user roles without requiring an external database server.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>My contribution</dt>
+                    <dd>Owned feature prioritization, role workflow design, and Material UI accessibility across Light and Dark themes alongside team engineering and QA leads.</dd>
+                  </div>
+                  <div>
+                    <dt>Core scope</dt>
+                    <dd>Role-based dashboards for patients, admins, pharmacists, inventory managers, billing clerks, and staff, backed by SQLite migrations seeding 54 medicines.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/Pharmacy_Management_System" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <button
+                  class="media-trigger"
+                  type="button"
+                  data-lightbox-src="assets/pharmaops-erd.png"
+                  data-lightbox-caption="PharmaOps SQLite entity-relationship diagram covering users, medicines, prescriptions, orders, invoices, payments, and activity logs."
+                >
+                  <img
+                    src="assets/pharmaops-erd.png"
+                    alt="PharmaOps entity-relationship diagram for pharmacy operations"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption>Relational schema connecting prescriptions, inventory, orders, invoices, and audit logs. Click to enlarge.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="apps">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Co-developer (3-person team) · Python · Flask · SQLAlchemy · MySQL</span>
+                </div>
+                <h3>Order Management System</h3>
+                <p>
+                  Server-rendered web application built for small retail operations needing separate customer ordering and admin inventory tracking in a relational database.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>Implementation</dt>
+                    <dd>Flask routes with SQLAlchemy ORM models, role-based login, product catalog management, and environment-driven database credentials.</dd>
+                  </div>
+                  <div>
+                    <dt>Documentation</dt>
+                    <dd>Includes entity-relationship diagram, relational model, schema setup script, and cleaned requirements for local testing.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/order-management-system" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <button
+                  class="media-trigger"
+                  type="button"
+                  data-lightbox-src="assets/oms-erd.jpg"
+                  data-lightbox-caption="Order Management System entity-relationship diagram mapping users, customers, orders, order items, and products."
+                >
+                  <img
+                    src="assets/oms-erd.jpg"
+                    alt="Order Management System entity-relationship diagram"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption>Entity-relationship diagram for customer, order, line-item, and product records. Click to enlarge.</figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" id="research">
+        <div class="container">
+          <div class="section-head">
+            <h2>Applied AI &amp; NLP research</h2>
+          </div>
+
+          <div class="research-grid">
+            <article class="research-entry">
+              <p class="mono-meta">NLP study (3-person team) · BART-large · LED · LoRA · ROUGE</p>
+              <h3>Truncation Impact Score for Biomedical Summarization</h3>
+              <p>
+                Co-authored a PubMed study measuring how encoder token limits degrade biomedical summarization across 12,000 training, 500 validation, and 1,500 test pairs (mean test length 2,702.22 BART tokens, median TIS 0.5592 at 1,024 tokens). Built a salience-weighted Truncation Impact Score using TF-IDF and overlap, then compared BART-large, LED-large, and BART-Oracle with LoRA fine-tuning.
+              </p>
+              <div class="table-scroll">
+                <table class="metrics-table" aria-label="Reported summarization metrics on 1,500 PubMed test articles">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model</th>
+                      <th scope="col">Budget</th>
+                      <th scope="col">ROUGE-1</th>
+                      <th scope="col">ROUGE-2</th>
+                      <th scope="col">ROUGE-L</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>BART-large</td>
+                      <td>1,024</td>
+                      <td>0.3657</td>
+                      <td>0.1318</td>
+                      <td>0.2056</td>
+                    </tr>
+                    <tr>
+                      <td>LED-large</td>
+                      <td>4,096</td>
+                      <td>0.3022</td>
+                      <td>0.0798</td>
+                      <td>0.1648</td>
+                    </tr>
+                    <tr>
+                      <td>BART-Oracle</td>
+                      <td>1,024</td>
+                      <td>0.3533</td>
+                      <td>0.1185</td>
+                      <td>0.1872</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/renzkie8/biomedical-summarization-tis" target="_blank" rel="noopener noreferrer">Repository &amp; paper</a>
+              </div>
+            </article>
+
+            <div class="research-side">
+              <article class="compact-entry">
+                <p class="mono-meta">Deep learning · Python · TensorFlow · CNN · GAN</p>
+                <h3>Signature Forgery Detection</h3>
+                <p>
+                  Combined a convolutional neural network classifier with generative adversarial network experiments to analyze genuine and forged signature patterns, with training visualizations and consolidated experiment notes.
+                </p>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/signature-forgery-detection" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </article>
+
+              <article class="compact-entry">
+                <p class="mono-meta">Computer vision · Python · OpenCV · Segmentation</p>
+                <h3>Plant Disease Detection with Image Processing</h3>
+                <p>
+                  Built a leaf-image segmentation and color-texture feature pipeline with rule-based disease classification, documented alongside derived CSV evaluation tables and the final academic report.
+                </p>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/plant-disease-image-processing" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <div class="container">
+          <div class="section-head">
+            <h2>Capabilities &amp; OJT focus</h2>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-column">
+              <h3>Target OJT roles</h3>
+              <ul class="plain-list">
+                <li>Application and Software Developer</li>
+                <li>Software Engineer</li>
+                <li>Research and Development Computing Assistant</li>
+              </ul>
+            </div>
+
+            <div class="stack-column">
+              <h3>Languages &amp; backend</h3>
+              <ul class="plain-list">
+                <li>Python, Java, SQL, JavaScript, HTML5, CSS3</li>
+                <li>FastAPI, Flask, SQLAlchemy, Flet, Bootstrap 5</li>
+                <li>SQLite, MySQL, Azure SQL Database</li>
+              </ul>
+            </div>
+
+            <div class="stack-column">
+              <h3>Cloud, testing &amp; AI</h3>
+              <ul class="plain-list">
+                <li>Azure App Service, GitHub Actions CI/CD, Docker, pytest</li>
+                <li>Transformers (BART, LED, LoRA), TensorFlow, scikit-learn</li>
+                <li>OpenCV, NLTK, NumPy, graph algorithms (Dijkstra, DFS)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container footer-inner">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="footer-note">
+            BS Computer Science, Camarines Sur Polytechnic Colleges. Open to OJT opportunities across the Philippines and remote teams.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:cacolico@my.cspc.edu.ph">cacolico@my.cspc.edu.ph</a>
+          <a href="https://github.com/renzkie8" target="_blank" rel="noopener noreferrer">github.com/renzkie8</a>
+          <a href="https://www.linkedin.com/in/carl-renz-colico-1b5544286/" target="_blank" rel="noopener noreferrer">linkedin.com/in/carl-renz-colico-1b5544286</a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged project diagram">
+      <div class="lightbox-header">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="lightbox-close" type="button" id="lightbox-close">Close</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-image" src="" alt="" />
+      </div>
+    </dialog>
+
+    <script src="main.js"></script>
+  </body>
+</html>
