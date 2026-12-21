@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Carl Renz Colico | Software &amp; Applied AI Portfolio</title>
+    <title>Carl Renz Colico | Software, Computer Vision &amp; Applied AI</title>
     <meta
       name="description"
-      content="Selected software engineering, cloud deployment, and NLP research work by Carl Renz Colico, BS Computer Science student at Camarines Sur Polytechnic Colleges."
+      content="Selected Python software, computer vision, and applied NLP projects by Carl Renz Colico, BS Computer Science student at Camarines Sur Polytechnic Colleges."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,7 +34,7 @@
         <div class="container">
           <h1 class="page-title">Carl Renz Colico</h1>
           <p class="intro-copy">
-            Computer Science student at Camarines Sur Polytechnic Colleges building full-stack Python web apps, desktop systems, and applied NLP tools. Seeking OJT in software engineering, application development, or applied AI.
+            Computer Science student at Camarines Sur Polytechnic Colleges building Python software, computer vision pipelines, and applied NLP tools. Seeking OJT in software engineering, application development, or computing R&amp;D.
           </p>
           <div class="intro-actions">
             <a class="primary-action" href="mailto:cacolico@my.cspc.edu.ph">Email for OJT inquiries</a>
@@ -55,24 +55,109 @@
               <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
                 All work
               </button>
-              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="apps">
-                Applications &amp; cloud
-              </button>
               <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ai">
-                NLP &amp; vision
+                Computer vision &amp; AI
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="apps">
+                Software &amp; web
               </button>
             </div>
           </div>
 
           <div class="project-list">
-            <article class="project-entry" data-category="apps ai">
+            <article class="project-entry" data-category="ai apps">
               <div class="project-body">
                 <div class="project-meta">
-                  <span class="mono-meta">Solo build · FastAPI · SQLite · Pytest · GitHub Actions</span>
+                  <span class="mono-meta">Group project (6-person team) · Python · YOLO11n · ONNX Runtime · ESP32-CAM · Arduino</span>
+                </div>
+                <h3>Snorlax-Na-Dog: Real-time gesture-controlled 4WD robot</h3>
+                <p>
+                  Built a complete SEE-DECIDE-ACT computer vision pipeline that streams 800x600 video from a robot-mounted ESP32-CAM over Wi-Fi to a laptop CPU, detects five static hand gestures in real time, and sends safe motor commands to an Arduino Uno driving a 4WD chassis.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>Pipeline &amp; safety</dt>
+                    <dd>LAB low-light CLAHE preprocessing, fine-tuned YOLO11n exported to ONNX (~20 FPS feed, 9 to 10 detections/s), ROC-calibrated per-gesture thresholds, 4-of-5 stability rule, operator lock, STOP-wins override, and a 500 ms Arduino watchdog.</dd>
+                  </div>
+                  <div>
+                    <dt>Verified evaluation</dt>
+                    <dd>Trained on 3,186 images (1,755 HaGRID plus 1,431 robot-camera frames). Reached 1.000 mAP@50 and 98.4% accuracy on 247 unseen HaGRID subjects (zero wrong-gesture predictions), and 67.7% right commands with 0.0% false moves on 3,300 unseen-room robot decisions.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/ferenimedez-stab/CSEC5-CV-MTP-Snorlax-Na-Dog-Gesture-Control" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <div class="media-frame">
+                  <svg class="diagram-svg" viewBox="0 0 640 400" role="img" aria-label="Snorlax-Na-Dog SEE-DECIDE-ACT pipeline from ESP32-CAM through YOLO11n ONNX detection and ROC decision logic to Arduino 4WD motors">
+                    <rect width="640" height="400" fill="#FFFFFF" />
+                    <rect x="24" y="28" width="132" height="86" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.5" />
+                    <text x="38" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">1. SEE</text>
+                    <text x="38" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">ESP32-CAM Wi-Fi</text>
+                    <text x="38" y="92" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">800x600 + CLAHE</text>
+
+                    <line x1="156" y1="71" x2="184" y2="71" stroke="#0F5C4D" stroke-width="1.5" />
+                    <polygon points="184,71 176,66 176,76" fill="#0F5C4D" />
+
+                    <rect x="184" y="28" width="132" height="86" rx="4" fill="#F6F7F5" stroke="#0F5C4D" stroke-width="1.5" />
+                    <text x="198" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">2. DETECT</text>
+                    <text x="198" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">YOLO11n ONNX</text>
+                    <text x="198" y="92" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">CPU 9-10 det/s</text>
+
+                    <line x1="316" y1="71" x2="344" y2="71" stroke="#0F5C4D" stroke-width="1.5" />
+                    <polygon points="344,71 336,66 336,76" fill="#0F5C4D" />
+
+                    <rect x="344" y="28" width="132" height="86" rx="4" fill="#F6F7F5" stroke="#0F5C4D" stroke-width="1.5" />
+                    <text x="358" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">3. DECIDE</text>
+                    <text x="358" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">ROC thresholds</text>
+                    <text x="358" y="92" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">4-of-5 + lock</text>
+
+                    <line x1="476" y1="71" x2="504" y2="71" stroke="#0F5C4D" stroke-width="1.5" />
+                    <polygon points="504,71 496,66 496,76" fill="#0F5C4D" />
+
+                    <rect x="504" y="28" width="112" height="86" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.5" />
+                    <text x="518" y="56" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">4. ACT</text>
+                    <text x="518" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Arduino Uno</text>
+                    <text x="518" y="92" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">L298N 4WD</text>
+
+                    <rect x="24" y="146" width="592" height="224" rx="4" fill="#F6F7F5" stroke="#DCE1DE" stroke-width="1.2" />
+                    <text x="44" y="178" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">Gesture-to-command mapping &amp; evaluation summary</text>
+
+                    <text x="44" y="210" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">Fist -&gt; STOP (S)</text>
+                    <text x="234" y="210" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">Thumbs Up -&gt; FORWARD (F)</text>
+                    <text x="440" y="210" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">Open Palm -&gt; BACK (B)</text>
+
+                    <text x="44" y="236" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">Rock -&gt; LEFT (L)</text>
+                    <text x="234" y="236" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">Call Sign -&gt; RIGHT (R)</text>
+                    <text x="440" y="236" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Uncertain -&gt; STOP (S)</text>
+
+                    <line x1="44" y1="258" x2="596" y2="258" stroke="#DCE1DE" stroke-width="1" />
+
+                    <text x="44" y="290" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">HaGRID unseen test (247 imgs)</text>
+                    <rect x="278" y="278" width="290" height="16" rx="2" fill="#0F5C4D" />
+                    <text x="574" y="290" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">98.4%</text>
+
+                    <text x="44" y="324" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Unseen-room right cmd (3,300)</text>
+                    <rect x="278" y="312" width="199" height="16" rx="2" fill="#0F5C4D" />
+                    <rect x="477" y="312" width="14" height="16" rx="2" fill="#D98245" fill-opacity="0.55" />
+                    <text x="574" y="324" font-family="IBM Plex Mono, monospace" font-size="11" fill="#11161A">67.7%</text>
+
+                    <text x="44" y="354" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#49545E">Remaining unseen-room decisions default safely to STOP; 0.0% false moves with no gesture shown.</text>
+                  </svg>
+                </div>
+                <figcaption>SEE-DECIDE-ACT gesture control architecture and verified HaGRID versus robot-camera results.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="ai apps">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Solo build · Python 3.12 · FastAPI · SQLite · Pytest · GitHub Actions</span>
                 </div>
                 <h3>DocTrim: Long-document truncation analyzer</h3>
                 <p>
-                  Standard encoder models cut off long technical and clinical text silently. DocTrim turns my earlier NLP truncation study into a standalone web workbench that computes a TF-IDF salience-weighted Truncation Impact Score across configurable token limits.
+                  Standard encoder models cut off long technical and clinical text silently. DocTrim turns my earlier NLP truncation study into a standalone Python web workbench that computes a TF-IDF salience-weighted Truncation Impact Score across configurable token limits.
                 </p>
                 <dl class="project-specs">
                   <div>
@@ -81,7 +166,7 @@
                   </div>
                   <div>
                     <dt>Engineering proof</dt>
-                    <dd>Layered FastAPI backend with SQLite persistence, automated pytest suite covering API and math edge cases, Docker packaging, and CI checks on push.</dd>
+                    <dd>Layered FastAPI backend with SQLite persistence, 31 passing pytest tests covering API and math edge cases, Docker packaging, and passing GitHub Actions CI.</dd>
                   </div>
                 </dl>
                 <div class="project-links">
@@ -111,7 +196,7 @@
                     <rect x="444" y="32" width="168" height="84" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.5" />
                     <text x="460" y="62" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#11161A">3. SQLite history</text>
                     <text x="460" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">REST API /analyses</text>
-                    <text x="460" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">pytest + Actions CI</text>
+                    <text x="460" y="100" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">31 pytest checks</text>
 
                     <rect x="28" y="152" width="584" height="214" rx="4" fill="#F6F7F5" stroke="#DCE1DE" stroke-width="1.2" />
                     <text x="48" y="184" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">Token budget cutoff comparison</text>
@@ -140,48 +225,6 @@
             <article class="project-entry" data-category="apps">
               <div class="project-body">
                 <div class="project-meta">
-                  <span class="mono-meta">Co-developer (2-person team) · FastAPI · Azure App Service · Azure SQL · GitHub Actions</span>
-                </div>
-                <h3>SimpliShop: Cloud e-commerce deployment</h3>
-                <p>
-                  Migrated a local storefront prototype into a cloud-hosted application on Microsoft Azure with persistent SQL authentication, automated GitHub Actions deployment, and documented hosting cost estimates.
-                </p>
-                <dl class="project-specs">
-                  <div>
-                    <dt>Architecture</dt>
-                    <dd>FastAPI backend running on Azure App Service connected to Azure SQL Database with environment-based configuration and multi-instance scale-out.</dd>
-                  </div>
-                  <div>
-                    <dt>Delivered artifacts</dt>
-                    <dd>Source code, CI/CD workflow, cloud architecture diagram, Azure Pricing Calculator cost report, and a full deployment walkthrough video.</dd>
-                  </div>
-                </dl>
-                <div class="project-links">
-                  <a href="https://github.com/renzkie8/SimpliShop" target="_blank" rel="noopener noreferrer">View repository</a>
-                  <a href="https://youtu.be/8Vg4l9rGtW8" target="_blank" rel="noopener noreferrer">Watch video walkthrough</a>
-                  <a href="https://github.com/renzkie8/SimpliShop/blob/main/report/cost-estimate.md" target="_blank" rel="noopener noreferrer">Read cost report</a>
-                </div>
-              </div>
-              <figure class="project-media">
-                <button
-                  class="media-trigger"
-                  type="button"
-                  data-lightbox-src="assets/simplishop-architecture.png"
-                  data-lightbox-caption="SimpliShop Microsoft Azure architecture showing GitHub Actions CI/CD, App Service web layer, and Azure SQL Database."
-                >
-                  <img
-                    src="assets/simplishop-architecture.png"
-                    alt="SimpliShop cloud architecture diagram on Microsoft Azure"
-                    loading="lazy"
-                  />
-                </button>
-                <figcaption>Azure deployment architecture with GitHub Actions CI/CD and SQL boundaries. Click to enlarge.</figcaption>
-              </figure>
-            </article>
-
-            <article class="project-entry" data-category="apps">
-              <div class="project-body">
-                <div class="project-meta">
                   <span class="mono-meta">Product owner &amp; UI/UX designer (3-person team) · Python 3.13 · Flet · SQLite</span>
                 </div>
                 <h3>PharmaOps: Role-based pharmacy system</h3>
@@ -195,7 +238,7 @@
                   </div>
                   <div>
                     <dt>Core scope</dt>
-                    <dd>Role-based dashboards for patients, admins, pharmacists, inventory managers, billing clerks, and staff, backed by SQLite migrations seeding 54 medicines.</dd>
+                    <dd>Role-based dashboards for patients, admins, pharmacists, inventory managers, billing clerks, and staff, backed by SQLite migrations seeding 6 users, 54 medicines, 5 orders, and 3 invoices.</dd>
                   </div>
                 </dl>
                 <div class="project-links">
@@ -231,11 +274,11 @@
                 <dl class="project-specs">
                   <div>
                     <dt>Implementation</dt>
-                    <dd>Flask routes with SQLAlchemy ORM models, role-based login, product catalog management, and environment-driven database credentials.</dd>
+                    <dd>Flask routes with SQLAlchemy ORM models, Flask-Migrate metadata, role-based login, product catalog management, and environment-driven database credentials.</dd>
                   </div>
                   <div>
                     <dt>Documentation</dt>
-                    <dd>Includes entity-relationship diagram, relational model, schema setup script, and cleaned requirements for local testing.</dd>
+                    <dd>Includes entity-relationship diagram, relational model, schema setup script, and cleaned requirements verified against a disposable SQLite smoke test.</dd>
                   </div>
                 </dl>
                 <div class="project-links">
@@ -256,6 +299,63 @@
                   />
                 </button>
                 <figcaption>Entity-relationship diagram for customer, order, line-item, and product records. Click to enlarge.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="apps">
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="mono-meta">Collaborative web project · HTML · CSS · JavaScript</span>
+                </div>
+                <h3>Melting Sanctuaries: Glacier &amp; wildlife awareness site</h3>
+                <p>
+                  Early collaborative multi-page website raising awareness about retreating glaciers and endangered polar wildlife using custom typography, parallax composition, and particle animations.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>Structure</dt>
+                    <dd>Static multi-page site covering species profiles, conservation organizations, and interactive navigation built from scratch without a JS framework.</dd>
+                  </div>
+                  <div>
+                    <dt>Context</dt>
+                    <dd>Preserves original group credits and early Year 1 front-end experimentation alongside clean local static-server setup notes.</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/melting-sanctuaries" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <div class="media-frame">
+                  <svg class="diagram-svg" viewBox="0 0 640 300" role="img" aria-label="Site architecture of Melting Sanctuaries showing landing page, Animals showcase, Connect stories, and Support organizations">
+                    <rect width="640" height="300" fill="#FFFFFF" />
+                    <rect x="220" y="28" width="200" height="62" rx="4" fill="#F6F7F5" stroke="#0F5C4D" stroke-width="1.5" />
+                    <text x="242" y="55" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#11161A">index.html</text>
+                    <text x="242" y="75" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Parallax + particles.js</text>
+
+                    <line x1="320" y1="90" x2="320" y2="132" stroke="#0F5C4D" stroke-width="1.5" />
+                    <line x1="114" y1="132" x2="526" y2="132" stroke="#0F5C4D" stroke-width="1.5" />
+                    <line x1="114" y1="132" x2="114" y2="164" stroke="#0F5C4D" stroke-width="1.5" />
+                    <line x1="320" y1="132" x2="320" y2="164" stroke="#0F5C4D" stroke-width="1.5" />
+                    <line x1="526" y1="132" x2="526" y2="164" stroke="#0F5C4D" stroke-width="1.5" />
+
+                    <rect x="28" y="164" width="172" height="92" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.4" />
+                    <text x="44" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">ANIMALS/</text>
+                    <text x="44" y="214" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">animals2.html</text>
+                    <text x="44" y="234" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Polar wildlife cards</text>
+
+                    <rect x="234" y="164" width="172" height="92" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.4" />
+                    <text x="250" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">CONNECT/</text>
+                    <text x="250" y="214" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">CONNECT.html</text>
+                    <text x="250" y="234" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">Habitat stories</text>
+
+                    <rect x="440" y="164" width="172" height="92" rx="4" fill="#F6F7F5" stroke="#11161A" stroke-width="1.4" />
+                    <text x="456" y="192" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#11161A">SUPPORT/</text>
+                    <text x="456" y="214" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">support.html</text>
+                    <text x="456" y="234" font-family="IBM Plex Mono, monospace" font-size="11" fill="#49545E">WWF / IUCN links</text>
+                  </svg>
+                </div>
+                <figcaption>Multi-page static architecture for the Melting Sanctuaries group site.</figcaption>
               </figure>
             </article>
           </div>
@@ -318,10 +418,10 @@
 
             <div class="research-side">
               <article class="compact-entry">
-                <p class="mono-meta">Deep learning · Python · TensorFlow · CNN · GAN</p>
+                <p class="mono-meta">Pinned · Deep learning · Python · TensorFlow · CNN · GAN</p>
                 <h3>Signature Forgery Detection</h3>
                 <p>
-                  Combined a convolutional neural network classifier with generative adversarial network experiments to analyze genuine and forged signature patterns, with training visualizations and consolidated experiment notes.
+                  Combined a convolutional neural network classifier with generative adversarial network experiments to analyze genuine and forged signature patterns, consolidating midterm and final notebooks and training visualizations while withholding biometric source samples.
                 </p>
                 <div class="project-links">
                   <a href="https://github.com/renzkie8/signature-forgery-detection" target="_blank" rel="noopener noreferrer">View repository</a>
@@ -353,27 +453,27 @@
             <div class="stack-column">
               <h3>Target OJT roles</h3>
               <ul class="plain-list">
-                <li>Application and Software Developer</li>
                 <li>Software Engineer</li>
+                <li>Application and Software Developer</li>
                 <li>Research and Development Computing Assistant</li>
               </ul>
             </div>
 
             <div class="stack-column">
-              <h3>Languages &amp; backend</h3>
+              <h3>Software &amp; data</h3>
               <ul class="plain-list">
                 <li>Python, Java, SQL, JavaScript, HTML5, CSS3</li>
-                <li>FastAPI, Flask, SQLAlchemy, Flet, Bootstrap 5</li>
-                <li>SQLite, MySQL, Azure SQL Database</li>
+                <li>FastAPI, Flask, SQLAlchemy, Flet</li>
+                <li>SQLite, MySQL, Pytest, Docker, GitHub Actions</li>
               </ul>
             </div>
 
             <div class="stack-column">
-              <h3>Cloud, testing &amp; AI</h3>
+              <h3>Computer vision &amp; AI</h3>
               <ul class="plain-list">
-                <li>Azure App Service, GitHub Actions CI/CD, Docker, pytest</li>
-                <li>Transformers (BART, LED, LoRA), TensorFlow, scikit-learn</li>
-                <li>OpenCV, NLTK, NumPy, graph algorithms (Dijkstra, DFS)</li>
+                <li>YOLO11n, ONNX Runtime, OpenCV, TensorFlow</li>
+                <li>Transformers (BART, LED, LoRA), scikit-learn, NLTK</li>
+                <li>ESP32-CAM Wi-Fi streaming, Arduino Uno serial control</li>
               </ul>
             </div>
           </div>
