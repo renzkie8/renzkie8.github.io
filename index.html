@@ -68,6 +68,46 @@
             <article class="project-entry" data-category="ai apps">
               <div class="project-body">
                 <div class="project-meta">
+                  <span class="mono-meta">Solo build · Python 3.12 · FastAPI · LangGraph · React 19 · TypeScript · SQLite · PyMuPDF</span>
+                </div>
+                <h3>LedgerLens: Financial and procurement anomaly investigator</h3>
+                <p>
+                  Local-first audit workbench that reconciles structured financial statements and procurement awards against multi-page PDF filings. Deterministic accounting rules and local tabular ML score every row first so low-severity items clear with zero LLM calls; only flagged variances enter a bounded multi-agent loop with synchronized PDF citations.
+                </p>
+                <dl class="project-specs">
+                  <div>
+                    <dt>Architecture &amp; guardrails</dt>
+                    <dd>Separates deterministic math and scikit-learn tabular regression/classification from LangGraph reasoning, runs parallel visual-page retrieval, table QA with Pandas verification, NER, and footnote stance checks under a 6.5 GB VRAM registry, verifies citations in a fresh reviewer pass, persists human sign-off checkpoints in SQLite, and exports OpenTelemetry spans.</dd>
+                  </div>
+                  <div>
+                    <dt>Verified evaluation</dt>
+                    <dd>120 passing backend pytest tests, 0 ruff/mypy errors, 30 passing Vitest tests, Playwright E2E across landing routing, SEC EDGAR, and USASpending flows, and 16/16 passing frozen unseen holdout cases (1.0 citation grounding, deterministic-first ordering, prompt-injection resistance, and 3x critical-run consistency). Includes 2024 Philippine public disclosures (Jollibee, SM Investments, PLDT, DPWH COA).</dd>
+                  </div>
+                </dl>
+                <div class="project-links">
+                  <a href="https://github.com/renzkie8/LedgerLens" target="_blank" rel="noopener noreferrer">View repository</a>
+                </div>
+              </div>
+              <figure class="project-media">
+                <button
+                  class="media-trigger"
+                  type="button"
+                  data-lightbox-src="assets/ledgerlens/workbench_v3.png"
+                  data-lightbox-caption="LedgerLens audit workbench reconciling Jollibee Foods Corp FY2024 disclosures: deterministic KPI strip and accounting table paired with Note 5 PDF bounding-box highlighting and human sign-off controls."
+                >
+                  <img
+                    src="assets/ledgerlens/workbench_v3.png"
+                    alt="LedgerLens 3-pane financial audit workbench showing deterministic variance metrics, grounded claims, and highlighted PDF footnote"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption>Live workbench screenshot showing deterministic scoring, cited exception memo, and synchronized PDF Note 5 bounding-box highlight. Click to enlarge.</figcaption>
+              </figure>
+            </article>
+
+            <article class="project-entry" data-category="ai apps">
+              <div class="project-body">
+                <div class="project-meta">
                   <span class="mono-meta">Group project (6-person team) · Python · YOLO11n · ONNX Runtime · ESP32-CAM · Arduino</span>
                 </div>
                 <h3>Snorlax-Na-Dog: Real-time gesture-controlled 4WD robot</h3>
@@ -467,15 +507,16 @@
             <div class="stack-column">
               <h3>Software &amp; data</h3>
               <ul class="plain-list">
-                <li>Python, Java, SQL, JavaScript, HTML5, CSS3</li>
-                <li>FastAPI, Flask, SQLAlchemy, Flet</li>
-                <li>SQLite, MySQL, Pytest, Docker, GitHub Actions</li>
+                <li>Python, TypeScript, Java, SQL, JavaScript, HTML5, CSS3</li>
+                <li>FastAPI, React 19, Vite, Flask, SQLAlchemy, Flet</li>
+                <li>SQLite, MySQL, Pytest, Vitest, Playwright, Docker, GitHub Actions</li>
               </ul>
             </div>
 
             <div class="stack-column">
               <h3>Computer vision &amp; AI</h3>
               <ul class="plain-list">
+                <li>LangGraph, OpenTelemetry, PyMuPDF, RAG &amp; Agent Evaluation</li>
                 <li>YOLO11n, ONNX Runtime, OpenCV, TensorFlow</li>
                 <li>Transformers (BART, LED, LoRA), scikit-learn, NLTK</li>
                 <li>ESP32-CAM Wi-Fi streaming, Arduino Uno serial control</li>
